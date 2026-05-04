@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Heart & Soul Compass | Daily Inspiration, Love & Life Guidance</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #fff9f5 0%, #ffece5 100%);
+      color: #2c2b2a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* header / hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 2rem 1rem 1.8rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 3rem;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255,215,200,0.6);
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #c44536, #e67e5e, #f3a683);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #7a4c3c;
+      max-width: 680px;
+      margin: 0.8rem auto 0;
+      font-weight: 400;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      background: #fde4d3;
+      display: inline-block;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      color: #b35134;
+      margin-top: 1rem;
+    }
+
+    /* section cards */
+    .section-card {
+      background: rgba(255, 250, 245, 0.95);
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+      transition: all 0.2s ease;
+      border: 1px solid #ffede3;
+    }
+
+    .section-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      border-left: 7px solid;
+      padding-left: 1rem;
+      margin-bottom: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-love { border-left-color: #e6796b; color: #bc4e3a; }
+    .title-daily { border-left-color: #f4bc6e; color: #b三十五52; }
+    .title-inspiration { border-left-color: #9b7b5c; color: #7e5a44; }
+    .title-quote { border-left-color: #c97e5a; color: #b35f3a; }
+    .title-feedback { border-left-color: #6c9ebf; color: #2c6e8f; }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 0.5rem;
+    }
+
+    .advice-block {
+      background: #fff6f0;
+      padding: 1.5rem;
+      border-radius: 1.5rem;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .advice-block h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #bc5a42;
+    }
+
+    .advice-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .advice-list li {
+      margin-bottom: 0.8rem;
+      padding-left: 1.6rem;
+      position: relative;
+      font-size: 0.98rem;
+    }
+
+    .advice-list li i {
+      position: absolute;
+      left: 0;
+      top: 0.2rem;
+      color: #e28b6f;
+      width: 1.2rem;
+    }
+
+    .motivation-quote {
+      background: #fff0e6;
+      border-radius: 1.8rem;
+      padding: 1.6rem;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 500;
+      font-style: italic;
+      color: #7c4a38;
+      margin: 1rem 0;
+      border-left: 4px solid #f4bc6e;
+      border-right: 4px solid #f4bc6e;
+    }
+
+    /* quote slider / rotating quote segment */
+    .quote-showcase {
+      background: #faeadf;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    .quote-text {
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-style: italic;
+      color: #553b2b;
+      line-height: 1.4;
+      margin-bottom: 0.8rem;
+    }
+
+    .quote-author {
+      font-size: 1rem;
+      color: #b0664a;
+      letter-spacing: 0.5px;
+    }
+
+    .quote-refresh {
+      background: none;
+      border: 1px solid #d68b6e;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      margin-top: 1rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+      color: #b6583c;
+      background: white;
+    }
+
+    .quote-refresh:hover {
+      background: #eccbbd;
+      color: #3e2a21;
+    }
+
+    /* feedback & rating area */
+    .feedback-area {
+      background: #ffffffdb;
+      border-radius: 1.8rem;
+      padding: 1.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .rating-stars {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 2rem;
+      cursor: pointer;
+      margin: 1rem 0;
+    }
+
+    .star {
+      color: #ddd;
+      transition: color 0.2s;
+    }
+
+    .star.selected, .star:hover {
+      color: #ffb347;
+    }
+
+    input, textarea, button {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .feedback-input, .request-input {
+      width: 100%;
+      padding: 0.9rem;
+      margin: 0.8rem 0;
+      border: 1px solid #ffd9cc;
+      border-radius: 1.2rem;
+      background: #fffcf9;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      background: #e28b6f;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-right: 0.8rem;
+    }
+
+    .btn-submit:hover {
+      background: #c56c4e;
+      transform: scale(0.97);
+    }
+
+    .feedback-message {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: #398564;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: 0;
+      height: 1px;
+      background: #f0cfbf;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(255, 245, 235, 0.9);
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      color: #976b56;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 1rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .section-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    i.fa, i.far, i.fas {
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1><i class="fas fa-feather-alt"></i> Heart & Soul Compass</h1>
+    <p>Guidance for love, daily resilience, and inspiration — because every heart deserves warmth and every soul needs a gentle nudge.</p>
+    <div class="subhead"><i class="fas fa-seedling"></i> Your daily dose of kindness & clarity</div>
+  </div>
+
+  <!-- LOVE WISE SEGMENT -->
+  <div class="section-card">
+    <div class="section-title title-love">
+      <i class="fas fa-heart" style="color:#e6796b;"></i> Love Wise · Heartful Guidance
+    </div>
+    <div class="grid-2col">
+      <div class="advice-block">
+        <h3><i class="fas fa-hand-holding-heart"></i> For the heart</h3>
+        <ul class="advice-list">
+          <li><i class="fas fa-check-circle"></i> Love starts with self-compassion — speak to yourself like a beloved friend.</li>
+          <li><i class="fas fa-check-circle"></i> In relationships, listen more than you plan a reply.</li>
+          <li><i class="fas fa-check-circle"></i> Set loving boundaries: they protect, not punish.</li>
+          <li><i class="fas fa-check-circle"></i> Give without counting, but don't pour from an empty cup.</li>
+        </ul>
+      </div>
+      <div class="advice-block">
+        <h3><i class="fas fa-heartbeat"></i> Navigating challenges</h3>
+        <ul class="advice-list">
+          <li><i class="fas fa-check-circle"></i> If love feels heavy, communicate with "I feel" statements.</li>
+          <li><i class="fas fa-check-circle"></i> Forgive not for others, but for your own peace.</li>
+          <li><i class="fas fa-check-circle"></i> Spend quality time with yourself — self-love is not selfish.</li>
+          <li><i class="fas fa-check-circle"></i> Know when to hold on and when to release with grace.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="motivation-quote">
+      <i class="fas fa-quote-left"></i> “To love and be loved is to feel the sun from both sides.” – David Viscott
+    </div>
+  </div>
+
+  <!-- DAILY LIFE · ADVICE & GENERAL ACTIVITIES -->
+  <div class="section-card">
+    <div class="section-title title-daily">
+      <i class="fas fa-sun"></i> Daily Rhythms · Life & General Advice
+    </div>
+    <div class="grid-2col">
+      <div class="advice-block">
+        <h3><i class="fas fa-leaf"></i> Morning rituals</h3>
+        <ul class="advice-list">
+          <li><i class="fas fa-mug-hot"></i> Start with gratitude: name 3 things you appreciate.</li>
+          <li><i class="fas fa-walking"></i> 5-min movement or stretching before phone scrolling.</li>
+          <li><i class="fas fa-brain"></i> Set an intention: "Today I will be kind to myself."</li>
+          <li><i class="fas fa-book-open"></i> Read 1 page of something inspiring.</li>
+        </ul>
+      </div>
+      <div class="advice-block">
+        <h3><i class="fas fa-moon"></i> Evening unwind</h3>
+        <ul class="advice-list">
+          <li><i class="fas fa-journal-whills"></i> Write down one win and one release.</li>
+          <li><i class="fas fa-mobile-alt"></i> Digital sunset 30 min before bed.</li>
+          <li><i class="fas fa-spa"></i> Herbal tea + soft lighting to calm nerves.</li>
+          <li><i class="fas fa-bed"></i> Reflect on a small act of kindness you gave/received.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="background: #fcf2ea; border-radius: 1.5rem; padding: 1.2rem; margin-top: 0.8rem;">
+      <p><i class="fas fa-seedling"></i> <strong>General life advice:</strong> Progress over perfection. Rest is productive. Your feelings are valid, and you are allowed to change your mind. Surround yourself with people who water your soul, not drain it.</p>
+    </div>
+  </div>
+
+  <!-- INSPIRATION SEGMENT + QUOTE SEGMENT (combined with interactive quote) -->
+  <div class="section-card">
+    <div class="section-title title-inspiration">
+      <i class="fas fa-candle"></i> Daily Inspiration · Light for the Path
+    </div>
+    <div class="grid-2col">
+      <div class="advice-block">
+        <h3><i class="fas fa-star-of-life"></i> Words to carry</h3>
+        <ul class="advice-list">
+          <li><i class="fas fa-feather-alt"></i> You are not your worst day. You are not your doubts.</li>
+          <li><i class="fas fa-feather-alt"></i> Small steps create the staircase to your dreams.</li>
+          <li><i class="fas fa-feather-alt"></i> Let hope be louder than fear.</li>
+          <li><i class="fas fa-feather-alt"></i> Your presence on earth is a gift — act like it.</li>
+        </ul>
+      </div>
+      <div class="advice-block">
+        <h3><i class="fas fa-hands-helping"></i> Inspiration in action</h3>
+        <ul class="advice-list">
+          <li><i class="fas fa-smile"></i> Perform a random act of kindness today.</li>
+          <li><i class="fas fa-palette"></i> Create something imperfectly (write, draw, cook).</li>
+          <li><i class="fas fa-tree"></i> Spend 10 minutes in nature without distractions.</li>
+          <li><i class="fas fa-music"></i> Listen to a song that lifts your spirit.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- QUOTE SEGMENT - dynamic source of inspiration -->
+    <div class="quote-showcase" id="quoteBox">
+      <div class="quote-text" id="dynamicQuote">"You are allowed to be both a masterpiece and a work in progress simultaneously."</div>
+      <div class="quote-author" id="quoteAuthor">— Sophia Loren</div>
+      <button class="quote-refresh" id="newQuoteBtn"><i class="fas fa-sync-alt"></i> New inspiration</button>
+    </div>
+  </div>
+
+  <!-- FEEDBACK + RATING + REQUESTS SEGMENT -->
+  <div class="section-card">
+    <div class="section-title title-feedback">
+      <i class="fas fa-comment-dots"></i> Your Voice Matters · Feedback, Ratings & Requests
+    </div>
+    <div class="feedback-area">
+      <p><strong><i class="fas fa-star-half-alt"></i> Rate this website (optional):</strong></p>
+      <div class="rating-stars" id="starRatingWidget">
+        <i class="far fa-star star" data-value="1"></i>
+        <i class="far fa-star star" data-value="2"></i>
+        <i class="far fa-star star" data-value="3"></i>
+        <i class="far fa-star star" data-value="4"></i>
+        <i class="far fa-star star" data-value="5"></i>
+      </div>
+      <p style="font-size:0.85rem; color:#b6583c;" id="ratingFeedbackMsg">Click a star to rate</p>
+
+      <label><i class="fas fa-pen-fancy"></i> Your feedback / suggestions:</label>
+      <textarea rows="3" class="feedback-input" id="userFeedback" placeholder="Share your thoughts, what touched you, or how we can improve..."></textarea>
+
+      <label><i class="fas fa-envelope-open-text"></i> Make a request (guidance, topic, personal advice):</label>
+      <textarea rows="2" class="request-input" id="userRequest" placeholder="e.g., 'I need advice about self-love after a breakup' or 'Daily motivation for career shift' ..."></textarea>
+
+      <div>
+        <button class="btn-submit" id="submitFeedbackBtn"><i class="fas fa-paper-plane"></i> Submit feedback & request</button>
+        <button class="btn-submit" id="clearFormBtn" style="background:#bc9a88;"><i class="fas fa-eraser"></i> Clear</button>
+      </div>
+      <div id="formResponseMessage" class="feedback-message"></div>
+      <hr>
+      <div style="font-size:0.85rem; background:#fff5ef; border-radius:1rem; padding:0.8rem;">
+        <i class="fas fa-heart"></i> <strong>Community corner:</strong> Every request helps shape future inspiration. We read each note with care. You are never alone.
+      </div>
+    </div>
+  </div>
+
+  <!-- EXTRA MOTIVATION + DAILY ACTIVITIES REMINDER -->
+  <div class="section-card">
+    <div class="section-title" style="border-left-color: #b0a0a0; color:#7a5a4a;">
+      <i class="fas fa-chalkboard-user"></i> Activity referrals · For a balanced mind & soul
+    </div>
+    <div class="grid-2col">
+      <div class="advice-block">
+        <h3><i class="fas fa-sun"></i> Morning glow</h3>
+        <ul class="advice-list">
+          <li><i class="fas fa-smile"></i> Stretch & 2 min deep breathing</li>
+          <li><i class="fas fa-journal-whills"></i> Write one affirmation on a sticky note</li>
+          <li><i class="fas fa-cloud-sun"></i> 5 min sunlight exposure</li>
+        </ul>
+      </div>
+      <div class="advice-block">
+        <h3><i class="fas fa-clock"></i> Afternoon reset</h3>
+        <ul class="advice-list">
+          <li><i class="fas fa-walk"></i> 10 min walk without phone</li>
+          <li><i class="fas fa-water"></i> Hydrate & look away from screen</li>
+          <li><i class="fas fa-music"></i> Listen to a calming tune</li>
+        </ul>
+      </div>
+      <div class="advice-block">
+        <h3><i class="fas fa-moon"></i> Evening peace</h3>
+        <ul class="advice-list">
+          <li><i class="fas fa-book"></i> Read a poem or fiction</li>
+          <li><i class="fas fa-tea"></i> Herbal tea + gratitude reflection</li>
+          <li><i class="fas fa-bed"></i> Screen-free wind-down 20 min</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top: 1.2rem; background:#fef1e8; border-radius: 1.2rem; padding:0.8rem; text-align:center;">
+      <i class="fas fa-heartbeat"></i> "Remain in normal conditions by anchoring your day with these tiny rituals — they're the threads that weave resilience."
+    </div>
+  </div>
+
+  <footer>
+    <i class="fas fa-feather"></i> Heart & Soul Compass — Love, light, and everyday inspiration for your journey.  
+    <br>Every quote, every advice is a gentle reminder: you are worthy of peace and joy.
+  </footer>
+</div>
+
+<script>
+  // ---------- QUOTE SEGMENT (dynamic inspiration) ----------
+  const quotesLibrary = [
+    { text: "Let yourself be silently drawn by the strange pull of what you really love. It will not lead you astray.", author: "— Rumi" },
+    { text: "You don’t always need a plan. Sometimes you just need to breathe, trust, let go, and see what happens.", author: "— Mandy Hale" },
+    { text: "Wherever you are, be all there.", author: "— Jim Elliot" },
+    { text: "Love is not about possession. It’s about appreciation.", author: "— Thich Nhat Hanh" },
+    { text: "Do not let the behavior of others destroy your inner peace.", author: "— Dalai Lama" },
+    { text: "And still, I rise.", author: "— Maya Angelou" },
+    { text: "The most common way people give up their power is by thinking they don’t have any.", author: "— Alice Walker" },
+    { text: "You are the sky. Everything else is just the weather.", author: "— Pema Chödrön" },
+    { text: "Small daily improvements over time lead to stunning results.", author: "— Robin Sharma" },
+    { text: "Your heart knows the way. Run in that direction.", author: "— Rumi" }
+  ];
+
+  let currentQuoteIdx = 0;
+
+  function updateQuote() {
+    const randomIndex = Math.floor(Math.random() * quotesLibrary.length);
+    const quoteObj = quotesLibrary[randomIndex];
+    document.getElementById('dynamicQuote').innerText = `“${quoteObj.text}”`;
+    document.getElementById('quoteAuthor').innerText = quoteObj.author;
+  }
+
+  document.getElementById('newQuoteBtn').addEventListener('click', updateQuote);
+  // initial random quote on page load
+  updateQuote();
+
+  // ---------- RATING STARS (optional rating system) ----------
+  let currentRating = 0;
+  const stars = document.querySelectorAll('.star');
+  const ratingFeedbackSpan = document.getElementById('ratingFeedbackMsg');
+
+  function highlightStars(rating) {
+    stars.forEach((star, idx) => {
+      const starValue = parseInt(star.getAttribute('data-value'));
+      if (starValue <= rating) {
+        star.classList.remove('far');
+        star.classList.add('fas');
+        star.style.color = '#ffb347';
+      } else {
+        star.classList.remove('fas');
+        star.classList.add('far');
+        star.style.color = '#ddd';
+      }
+    });
+  }
+
+  stars.forEach(star => {
+    star.addEventListener('click', function() {
+      const ratingValue = parseInt(this.getAttribute('data-value'));
+      currentRating = ratingValue;
+      highlightStars(currentRating);
+      ratingFeedbackSpan.innerText = `You rated ${currentRating} stars. Thank you! ❤️`;
+    });
+    star.addEventListener('mouseenter', function() {
+      const hoverVal = parseInt(this.getAttribute('data-value'));
+      stars.forEach((s, idx) => {
+        const sVal = parseInt(s.getAttribute('data-value'));
+        if (sVal <= hoverVal) {
+          s.style.color = '#ffb347';
+        } else {
+          s.style.color = '#ddd';
+        }
+      });
+    });
+    star.addEventListener('mouseleave', function() {
+      highlightStars(currentRating);
+    });
+  });
+
+  // ---------- FEEDBACK & REQUEST SUBMIT (simulated storage with UI feedback) ----------
+  const submitBtn = document.getElementById('submitFeedbackBtn');
+  const clearBtn = document.getElementById('clearFormBtn');
+  const feedbackInput = document.getElementById('userFeedback');
+  const requestInput = document.getElementById('userRequest');
+  const responseDiv = document.getElementById('formResponseMessage');
+
+  function storeFeedbackLocally(feedback, request, rating) {
+    // simulate saving (in real scenario could send to server)
+    const entry = {
+      timestamp: new Date().toISOString(),
+      rating: rating,
+      feedback: feedback,
+      request: request
+    };
+    let existing = localStorage.getItem('heartSoulFeedback');
+    let arr = existing ? JSON.parse(existing) : [];
+    arr.push(entry);
+    localStorage.setItem('heartSoulFeedback', JSON.stringify(arr));
+    console.log("Saved feedback", entry);
+  }
+
+  submitBtn.addEventListener('click', () => {
+    const feedbackText = feedbackInput.value.trim();
+    const requestText = requestInput.value.trim();
+    if (!feedbackText && !requestText && currentRating === 0) {
+      responseDiv.innerHTML = '<i class="fas fa-info-circle"></i> Please share your feedback, a request, or rate the website before submitting.';
+      responseDiv.style.color = '#bc6f4a';
+      return;
+    }
+    // store
+    storeFeedbackLocally(feedbackText, requestText, currentRating);
+    let ratingMsg = currentRating > 0 ? `Rating: ${currentRating} stars. ` : '';
+    responseDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${ratingMsg}Thank you, dear soul! Your message & request have been received. We'll weave your voice into upcoming inspiration. ✨`;
+    responseDiv.style.color = '#398564';
+    // optionally clear feedback/request fields? We keep but user can clear manually, but we don't auto-erase to allow copy. But we set a reset feel optional
+    // we don't auto clear to avoid frustration, but we provide clear button.
+    // also we reset rating highlight but keep rating as is? but we keep rating for submission only once per submit
+    // after submission we keep rating but they can change later
+  });
+
+  clearBtn.addEventListener('click', () => {
+    feedbackInput.value = '';
+    requestInput.value = '';
+    currentRating = 0;
+    highlightStars(0);
+    ratingFeedbackSpan.innerText = 'Click a star to rate';
+    responseDiv.innerHTML = '';
+  });
+
+  // additional flourish: display a small console greeting
+  console.log("Heart & Soul Compass loaded — spread kindness today.");
+</script>
+</body>
+</html>

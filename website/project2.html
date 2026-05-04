@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Career Compass | Guiding Your Professional Journey</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f9fe;
+      color: #1a2c3e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* header & hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem 1rem 1.5rem;
+      background: linear-gradient(135deg, #eef5fc 0%, #ffffff 100%);
+      border-radius: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1f6392, #2b9b6e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #2c5368;
+      max-width: 700px;
+      margin: 1rem auto 0;
+      font-weight: 400;
+    }
+
+    /* section base */
+    .section-card {
+      background: white;
+      border-radius: 1.75rem;
+      padding: 2rem 1.8rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0,0,0,0.01);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+
+    .section-card:hover {
+      box-shadow: 0 20px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      border-left: 6px solid;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .title-challenge { border-left-color: #e76f51; color: #bc6c25; }
+    .title-mismatch { border-left-color: #e9c46a; color: #b8860b; }
+    .title-motivation { border-left-color: #2a9d8f; color: #1e6f5c; }
+    .title-activities { border-left-color: #4c9aff; color: #1f6392; }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .insight-block {
+      background: #fef9f0;
+      padding: 1.4rem;
+      border-radius: 1.25rem;
+      transition: all 0.2s;
+      border: 1px solid #ffe6c7;
+    }
+
+    .insight-block h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .insight-block p, .insight-list li {
+      color: #2d3e4f;
+      margin-bottom: 0.5rem;
+    }
+
+    .insight-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .insight-list li {
+      margin-bottom: 0.6rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .insight-list li::before {
+      content: "✓";
+      color: #2a9d8f;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .badge-tip {
+      background: #e0f2fe;
+      border-radius: 2rem;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #0369a1;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .motivation-quote {
+      background: #eefbf7;
+      border-radius: 1.5rem;
+      padding: 1.6rem;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 500;
+      font-style: italic;
+      color: #1e5f4b;
+      margin-bottom: 1.8rem;
+      border: 1px solid #cfece5;
+    }
+
+    .daily-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+
+    .time-card {
+      flex: 1;
+      min-width: 200px;
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      padding: 1.3rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      border-top: 4px solid;
+      transition: all 0.2s;
+    }
+
+    .time-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .time-before { border-top-color: #6c9ebf; }
+    .time-during { border-top-color: #f4a261; }
+    .time-after { border-top-color: #2a9d8f; }
+
+    .time-card h4 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .activity-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .activity-list li {
+      margin-bottom: 0.8rem;
+      padding-left: 1.4rem;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .activity-list li::before {
+      content: "★";
+      color: #f4a261;
+      position: absolute;
+      left: 0;
+      font-size: 0.9rem;
+    }
+
+    .referral-note {
+      background: #eef2ff;
+      padding: 1rem;
+      border-radius: 1rem;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      text-align: center;
+      color: #1e3a5f;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      color: #5e7c97;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 1rem;
+      }
+      .section-card {
+        padding: 1.5rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .daily-grid {
+        flex-direction: column;
+      }
+    }
+
+    button.mock-btn {
+      background: none;
+      border: none;
+      font-weight: 500;
+      color: #2c7da0;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>🧭 Career Navigator</h1>
+    <p>Guidance for professionals — overcome challenges, realign your path, stay motivated, and thrive inside & outside work.</p>
+  </div>
+
+  <!-- SEGMENT 1: Those facing challenges at their workplace -->
+  <div class="section-card">
+    <div class="section-title title-challenge">⚡ Workplace challenges · finding solid ground</div>
+    <div class="grid-2col">
+      <div class="insight-block">
+        <h3>🧩 Common struggles</h3>
+        <ul class="insight-list">
+          <li>Burnout & chronic overtime pressure</li>
+          <li>Conflict with colleagues or toxic culture</li>
+          <li>Feeling undervalued or lack of growth</li>
+          <li>Unclear expectations & role ambiguity</li>
+        </ul>
+      </div>
+      <div class="insight-block">
+        <h3>🛠️ Guided strategies</h3>
+        <ul class="insight-list">
+          <li>Set micro-boundaries: 5-min breathers every 90 min</li>
+          <li>Document wins & seek 1:1 feedback sessions</li>
+          <li>Join employee resource groups or mentorship</li>
+          <li>Use "non-violent communication" framework</li>
+        </ul>
+        <div class="badge-tip">🎧 Pro tip: Try 10-min journaling after tough meetings</div>
+      </div>
+    </div>
+    <div style="margin-top: 1rem; background: #fff6e8; border-radius: 1rem; padding: 1rem;">
+      <p style="font-weight: 500;">✨ Immediate step: Identify ONE stressor. List 2 actions you can control this week (e.g., delegate low-priority task, schedule a clarifying chat).</p>
+    </div>
+  </div>
+
+  <!-- SEGMENT 2: Those in the career they don't want -->
+  <div class="section-card">
+    <div class="section-title title-mismatch">🌀 Stuck in a career you don’t want?</div>
+    <div class="grid-2col">
+      <div class="insight-block" style="background: #fff9ef;">
+        <h3>😔 Signs of misalignment</h3>
+        <ul class="insight-list">
+          <li>Sunday anxiety & “Sunday scaries” every week</li>
+          <li>You daydream about completely different roles</li>
+          <li>Skills feel wasted, no passion for daily tasks</li>
+          <li>You stay only for salary or external validation</li>
+        </ul>
+      </div>
+      <div class="insight-block" style="background: #fff9ef;">
+        <h3>🗺️ Pivot roadmap</h3>
+        <ul class="insight-list">
+          <li>Conduct a “joy audit” — what energizes you?</li>
+          <li>Explore adjacent roles: skill transfer mapping</li>
+          <li>Start a passion project / side learning (1h/week)</li>
+          <li>Informational interviews with 3 people in desired field</li>
+        </ul>
+        <div class="badge-tip">💡 “Your career is not a life sentence — redesign it step by step.”</div>
+      </div>
+    </div>
+    <div style="background: #e9f5f0; border-radius: 1rem; margin-top: 1rem; padding: 0.8rem 1.2rem;">
+      <p><strong>📌 Micro-challenge:</strong> This week, dedicate 30 minutes to update your LinkedIn & follow 5 professionals in a field you admire. Notice how it feels.</p>
+    </div>
+  </div>
+
+  <!-- SEGMENT 3: Motivation Segment -->
+  <div class="section-card">
+    <div class="section-title title-motivation">🔥 Motivation · fuel for the journey</div>
+    <div class="motivation-quote">
+      “Don’t wait for perfect conditions. Small, consistent courage rewires your career story. You belong in a role that respects your light.”
+    </div>
+    <div class="grid-2col">
+      <div class="insight-block">
+        <h3>🌱 Daily motivation anchors</h3>
+        <ul class="insight-list">
+          <li>Celebrate 3 tiny wins every evening</li>
+          <li>Create a “why I work” vision board (digital or paper)</li>
+          <li>Listen to empowering podcasts on commute</li>
+          <li>Morning affirmation: “I bring value and I am growing.”</li>
+        </ul>
+      </div>
+      <div class="insight-block">
+        <h3>📈 Momentum boosters</h3>
+        <ul class="insight-list">
+          <li>Use 2-minute rule to beat procrastination</li>
+          <li>Reward yourself after completing difficult tasks</li>
+          <li>Join accountability group (even 2 colleagues)</li>
+          <li>Visualize your next career milestone vividly</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top: 1rem; background: linear-gradient(110deg, #fdf8e7, #ffffff); border-radius: 1.2rem; padding: 0.9rem 1.2rem; text-align: center;">
+      <span style="font-weight: 600;">✨ Quote to carry: </span>“The only way to do great work is to love what you do. But if you’re not there yet, love the process of getting closer.” – Steve Jobs (adapted)
+    </div>
+  </div>
+
+  <!-- SEGMENT 4: Activity referrals – before, during, after work to remain in normal conditions -->
+  <div class="section-card">
+    <div class="section-title title-activities">⏳ Daily Rituals · before · during · after work</div>
+    <p style="margin-bottom: 1rem; font-weight: 500;">Balance is not a luxury — it's a performance strategy. Follow these curated activity referrals to protect your well-being and stay grounded.</p>
+    <div class="daily-grid">
+      <!-- BEFORE WORK -->
+      <div class="time-card time-before">
+        <h4>🌅 BEFORE WORK</h4>
+        <ul class="activity-list">
+          <li>15 min movement (stretch / walk / yoga flow)</li>
+          <li>Mindful breakfast without screens (5–10 min)</li>
+          <li>Set 3 realistic priorities for the day</li>
+          <li>Listen to a positive podcast or music</li>
+          <li>Hydrate & write a short gratitude note</li>
+        </ul>
+        <div class="badge-tip">⏰ Morning anchor: No email for first 20 min awake</div>
+      </div>
+
+      <!-- DURING WORK -->
+      <div class="time-card time-during">
+        <h4>💼 DURING WORK</h4>
+        <ul class="activity-list">
+          <li>Pomodoro 50/10: 50 min focus, 10 min rest</li>
+          <li>Stand & stretch every 90 min (2 min mobility)</li>
+          <li>Lunch away from desk — recharge mentally</li>
+          <li>Deep breathing (box breathing) before difficult calls</li>
+          <li>Hydration reminder: 1 glass water per 2 hours</li>
+        </ul>
+        <div class="badge-tip">🍃 Micro-pause: Look outside window for 60 sec</div>
+      </div>
+
+      <!-- AFTER WORK -->
+      <div class="time-card time-after">
+        <h4>🌙 AFTER WORK</h4>
+        <ul class="activity-list">
+          <li>Transition ritual: change clothes / walk 10 min</li>
+          <li>Digital sunset: no work emails after 7 PM</li>
+          <li>Reflect: “What went well today? What can I release?”</li>
+          <li>Hobby time (creative / sport / social connection)</li>
+          <li>Consistent wind-down: reading or meditation</li>
+        </ul>
+        <div class="badge-tip">😴 Sleep hygiene: Dim lights 1h before bed</div>
+      </div>
+    </div>
+
+    <!-- extra referral + tips to remain in normal conditions -->
+    <div class="referral-note">
+      🌟 <strong>Activity referrals to remain in normal conditions</strong> — integrate at least 2 actions from each block per week.
+      Use habit stacking: attach new habits to existing routines (e.g., after brushing teeth → 2 min deep breathing). 
+      Monitor your energy levels weekly; if stress rises, revisit these micro-habits. Your nervous system needs these resets.
+    </div>
+
+    <!-- Bonus: quick checklist summary -->
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; margin-top: 1.2rem;">
+      <div style="background: #ecfdf5; border-radius: 2rem; padding: 0.4rem 1rem;"><span>✅ Morning light exposure</span></div>
+      <div style="background: #ecfdf5; border-radius: 2rem; padding: 0.4rem 1rem;"><span>✅ Midday walk (5-10 min)</span></div>
+      <div style="background: #ecfdf5; border-radius: 2rem; padding: 0.4rem 1rem;"><span>✅ Afterwork decompress</span></div>
+      <div style="background: #ecfdf5; border-radius: 2rem; padding: 0.4rem 1rem;"><span>✅ Weekly planning session</span></div>
+    </div>
+  </div>
+
+  <!-- BONUS: additional motivational & referral section integrated with career guidance -->
+  <div class="section-card" style="background: linear-gradient(115deg, #ffffff, #fafcff);">
+    <div class="section-title" style="border-left-color: #7b68ee; color: #5a4bcf;">🧰 Resilience Toolbox · For everyone with a job</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.2rem;">
+      <div>
+        <h3 style="font-size:1.2rem;">📚 Recommended actions</h3>
+        <ul class="insight-list">
+          <li>Schedule weekly “career check-in” (30 min)</li>
+          <li>Seek feedback from a trusted peer</li>
+          <li>Learn 1 new micro-skill per month</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:1.2rem;">🧘 Mindset shifts</h3>
+        <ul class="insight-list">
+          <li>Separate identity from job title</li>
+          <li>Replace “I have to” with “I choose to”</li>
+          <li>Focus on controllable inputs</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:1.2rem;">📎 Quick referrals</h3>
+        <ul class="insight-list">
+          <li>Employee Assistance Program (EAP)</li>
+          <li>Free guided meditations (apps: Insight Timer)</li>
+          <li>Career coaching hotlines / online communities</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top: 1.2rem; text-align: center; font-size:0.9rem; background:#eef0fa; border-radius: 1rem; padding:0.8rem;">
+      🧭 <strong>Career compass reminder:</strong> You are not stuck — you are in transition. Every challenge holds a signal for your next aligned step.
+    </div>
+  </div>
+
+  <footer>
+    © 2025  Aeinz Career Navigator — Guidance for working professionals. Each segment offers practical steps, motivation, and science-backed activity referrals to keep you grounded, focused, and resilient.
+  </footer>
+</div>
+</body>
+</html>
